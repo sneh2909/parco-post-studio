@@ -64,6 +64,7 @@ def ai():
 @pytest.fixture
 def page(browser, base_url, ai):
     ctx = browser.new_context(viewport={"width": 1400, "height": 1000}, accept_downloads=True)
+    ctx.add_init_script("if(!localStorage.getItem('parco-mode')) localStorage.setItem('parco-mode', JSON.stringify('full'))")  # Easy mode has its own tests
     ctx.add_init_script("localStorage.setItem('parco-ai-v1', JSON.stringify({provider:'gemini', key:'test-key', model:''}))")
     ctx.route("https://generativelanguage.googleapis.com/**", ai.route)
     ctx.route("https://api.anthropic.com/**", lambda r: r.abort())

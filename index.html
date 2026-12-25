@@ -5,12 +5,48 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="PARCO Post Studio — make branded social media posts for PARCO Engineering Corporation products.">
 <link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#2b3990">
 <title>PARCO Post Studio</title>
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
+.top-gap{flex:1}.top-lang select{width:auto;min-height:36px;padding:6px 10px}
+.reel-more{border-top:1px solid var(--line);padding-top:12px}.reel-more>summary{cursor:pointer;font-weight:700;font-size:16px;padding:6px 0}.reel-more>.inner{display:flex;flex-direction:column;gap:14px;padding-top:10px}
+/* ---------- easy mode ---------- */
+body.is-easy #app,body.is-easy #aiBtn,body.is-easy:not(.ez-lib) #library,body.is-easy #libExport,body.is-easy label[for=libImportFile],body.is-easy #libInfo{display:none!important}
+.ez{max-width:1080px;padding-block:22px 36px;font-size:18px}
+.ez-steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0}.ez-steps li{flex:1;min-width:0}
+.ez-steps button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;border-top:5px solid var(--line);padding:11px 2px 4px;font-weight:600;font-size:17px;color:var(--muted);text-align:left;cursor:pointer}.ez-steps button:disabled{cursor:default}
+.ez-steps b{display:grid;place-items:center;flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--line);color:var(--ink);font-size:16px}
+.ez-steps .on button,.ez-steps .done button{border-color:var(--accent);color:var(--ink)}.ez-steps .on b,.ez-steps .done b{background:var(--accent);color:var(--accent-ink)}
+.ez-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:20px}
+.ez-card h1{margin:0;font-family:var(--f-cond);font-size:clamp(28px,4vw,38px);line-height:1.12;font-weight:700}:lang(hi) .ez-card h1,:lang(gu) .ez-card h1{line-height:1.35}
+.ez-sub{margin:-12px 0 0;color:var(--muted)}.ez-ok{color:var(--ok);font-weight:600}
+.ez-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:250px;border:3px dashed var(--blue);border-radius:16px;background:var(--panel-2);cursor:pointer;color:var(--blue);text-align:center;padding:20px}.ez-drop strong{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:15px 34px;font-size:21px}.ez-drop span{color:var(--muted)}
+.ez-drop.small{min-height:0;flex-direction:row;align-self:flex-start;border-width:2px;padding:12px 20px}.ez-drop.small strong{background:none;color:inherit;padding:0;font-size:18px}.ez-drop:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+.ez-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.ez-p{margin:0;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px;background:var(--panel-2)}
+.ez-im{position:relative;background:#fff;border-radius:9px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}.ez-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.ez-main{position:absolute;left:8px;top:8px;background:#2b3990;color:#fff;border-radius:7px;padding:3px 10px;font-size:14px;font-weight:600}.ez-busy{position:absolute;inset:auto 0 0;background:rgba(10,14,30,.86);color:#fff;font-size:15px;padding:9px;display:flex;gap:8px;align-items:center;justify-content:center}
+.ez-pt{display:flex;flex-wrap:wrap;gap:4px 14px}.ez-pt button,.ez-link{background:none;border:0;padding:8px 0;color:var(--blue);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ez-f{display:flex;flex-direction:column;gap:7px;min-width:0;font-weight:600;font-size:17px}.ez-f i{color:var(--danger);font-style:normal}.ez input[type=text],.ez textarea{font-size:18px;padding:13px 14px;border-radius:11px;border-width:2px}.ez-f.sm{font-size:15px}.ez-f.sm input{font-size:16px!important;padding:9px 11px!important}.ez-f.big input{font-size:22px!important}
+.ez-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ez-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ez-kinds button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:96px;border:2px solid var(--line);border-radius:13px;background:var(--panel-2);font-weight:600;font-size:17px;cursor:pointer;padding:10px 6px}.ez-kinds button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent)}
+.ez-kinds small{display:block;font-weight:500;font-size:14px;color:var(--muted)}
+.ez-ticks{display:flex;flex-wrap:wrap;gap:10px 24px}.ez-ticks label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}.ez-ticks input{width:24px;height:24px;accent-color:var(--accent)}
+.ez-logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:54px}.ez-logo img{height:54px;max-width:150px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}.ez-logo em{font-style:normal;font-weight:400;color:var(--muted)}
+.ez-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 22px;border-radius:13px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:18px;cursor:pointer;text-align:center;line-height:1.25}.ez-btn.sm{min-height:46px;padding:8px 16px;font-size:16px}.ez-btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.ez-btn.hot{background:#f26522;border-color:#f26522;color:#1a0d05}.ez-btn small{display:block;font-weight:500;font-size:14.5px}.ez-btn:disabled{opacity:.55;cursor:default}.ez-btn:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.ez-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}.ez-nav .main{min-width:200px;font-size:20px}
+.ez-msg{margin:0;color:var(--muted);min-height:0}.ez-msg:empty{display:none}.ez-msg.bad{color:var(--danger);font-weight:600}
+.ez-res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.ez-view{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px}.ez-view canvas{width:100%;max-height:78vh;object-fit:contain;border-radius:12px;background:var(--stage)}
+.ez-seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}.ez-seg button{flex:1;min-height:48px;border:0;background:none;font-weight:600;font-size:17px;cursor:pointer}.ez-seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.ez-side{display:flex;flex-direction:column;gap:16px;min-width:0}.ez-ds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ez-d{padding:0;border:4px solid transparent;border-radius:11px;background:none;cursor:pointer;line-height:0}.ez-d canvas{width:100%;border-radius:7px;background:var(--panel-2)}.ez-d[aria-pressed=true]{border-color:#f26522}.ez-acts{display:flex;flex-direction:column;gap:11px}
+.ez-help{max-width:620px;font-size:18px}.ez-help ol{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){.ez-two,.ez-res{grid-template-columns:1fr}.ez-view{position:static}.ez-kinds{grid-template-columns:1fr 1fr}.ez-steps button{font-size:15px;flex-direction:column;align-items:flex-start;gap:5px}.ez-nav .main{flex:1}.brand>span:last-child{display:none}.top-in{flex-wrap:nowrap;gap:7px}.is-easy .brand .logo img{height:26px}.top-gap{display:none}.is-easy .top .btn.sm{padding-inline:9px;white-space:nowrap}.top-lang select{padding-inline:6px}}
+@media (max-width:760px){body:not(.is-easy) .top-in{flex-wrap:wrap}}
+body.is-easy .library .btn.sm{min-height:44px;font-size:16px;padding-inline:14px}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +71,8 @@ img{max-width:100%}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;800&family=Noto+Sans+Gujarati:wght@500;700;800&display=swap">
 <style>
 /* Layout: workbench — control panel (Write / Style / Caption) on the left, live post canvas on the right, saved-post library below. Palette from the PARCO catalog: navy, PARCO blue, red, catalog orange. */
@@ -81,7 +119,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sec-h .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:13px;letter-spacing:0;flex:0 0 auto}
 .sec-h .aside{margin-left:auto;font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);text-align:right}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--muted);min-width:0}
-input[type=text],textarea,select{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:var(--ink);font-weight:500;font-size:15px;min-width:0}
+input[type=text],input[type=password],textarea,select{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:var(--ink);font-weight:500;font-size:15px;min-width:0}
 textarea{resize:vertical;min-height:80px;line-height:1.4}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .note{font-size:12.5px;color:var(--muted);margin:0}
@@ -259,6 +297,31 @@ details.more input[type=text],details.more textarea{background:var(--panel)}
 .movebar span b{color:var(--ink)}
 .hint{font-size:12.5px;color:var(--muted);margin:0}
 
+.sr-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sr-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 11px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;line-height:1.2}
+.sr-btn small{color:var(--muted);font-size:11.5px}
+.sr-btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sr-row{align-items:end}
+.modal-box.reel{width:min(1040px,100%)}
+.reel-right div.f{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.reel-right div.f>div{max-width:100%}
+.reel-right #rlLines{width:100%}
+.reel-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reel-grid{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:20px;align-items:start}
+.reel-left{display:flex;flex-direction:column;gap:8px;position:sticky;top:0}
+.reel-right{display:flex;flex-direction:column;gap:14px;min-width:0}
+.reel-screen{position:relative;background:#0b0e16;border-radius:14px;overflow:hidden;aspect-ratio:9/16;max-height:66vh;margin-inline:auto;width:100%;max-width:calc(66vh*9/16)}
+.reel-screen canvas{width:100%;height:100%;display:block;cursor:pointer}
+.reel-play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#13203f;font-size:26px;cursor:pointer;padding-left:6px}
+.reel-wait{position:absolute;inset:auto 12px 12px;background:rgba(8,11,20,.82);color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;display:flex;gap:9px;align-items:center}
+.reel-lines{display:flex;flex-direction:column;gap:8px}
+.reel-lines label{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.reel-lines textarea{min-height:0;resize:vertical}
+.reel-set summary{cursor:pointer;font-weight:600;font-size:13.5px}
+.reel-set .inner{display:flex;flex-direction:column;gap:10px;padding-top:10px}
+#rlSeek{width:100%}
+@media (max-width:760px){.reel-grid{grid-template-columns:1fr}.reel-left{position:static}.reel-screen{max-height:52vh;max-width:calc(52vh*9/16)}.reel-lines label{grid-template-columns:1fr}}
+
 .library{padding-block:8px 48px}
 .lib-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .lib-head h2{margin:0;font-family:var(--f-cond);font-size:26px;letter-spacing:.03em;text-transform:uppercase}
@@ -289,9 +352,15 @@ details.more input[type=text],details.more textarea{background:var(--panel)}
 
 <header class="top"><div class="wrap top-in">
   <div class="brand"><span class="logo"><img id="hdrLogo" alt="PARCO Engineering Corporation"></span><span>Post Studio</span></div>
+  <span class="top-gap"></span>
+  <label class="top-lang"><span class="vis-hide">Language</span><select id="ezLang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></label>
+  <button class="btn sm" type="button" id="helpBtn">? Help</button>
+  <button class="btn sm" type="button" id="modeBtn">Easy mode</button>
   <button class="btn sm" type="button" id="aiBtn" title="Connect an AI key for post text and design ideas">✦ AI settings</button>
   <div class="who" id="who" hidden>Signed in as <b id="whoName"></b><button class="btn sm" type="button" id="usersBtn" hidden>Users</button><button class="btn sm" type="button" id="signOut">Sign out</button></div>
 </div></header>
+
+<main class="wrap ez" id="easy" hidden></main>
 
 <main class="wrap grid" id="app" hidden>
   <section class="panel">
@@ -387,6 +456,12 @@ details.more input[type=text],details.more textarea{background:var(--panel)}
 
     <!-- STYLE -->
     <div class="tabpanel" id="p-style" role="tabpanel" hidden>
+      <div class="sec">
+        <h3 class="sec-h">Weekly series <span class="aside">Puts the series name on the post and picks a matching design</span></h3>
+        <div class="sr-btns" id="seriesBtns"></div>
+        <div class="row2 sr-row"><label class="f">Series name on the post<input type="text" id="seriesName" maxlength="40" placeholder="e.g. Overhaul Monday"></label><button class="btn primary" type="button" id="autoStyle">✨ Auto style</button></div>
+        <p class="note">Auto style reads your product, picks the series, then a layout and colours you have not used lately. Press it again for the next style.</p>
+      </div>
       <div class="sec">
         <h3 class="sec-h">Template <span class="aside">Pick by how many photos you have</span></h3>
         <div class="grp" id="grp" role="group" aria-label="Number of photos"></div>
@@ -510,6 +585,7 @@ details.more input[type=text],details.more textarea{background:var(--panel)}
     <div class="actions">
       <button class="btn primary big" id="dl" type="button">Download PNG</button>
       <button class="btn big" id="dlAll" type="button">All 3 sizes</button>
+      <button class="btn hi big" id="reelBtn" type="button">🎬 Make reel</button>
       <button class="btn hi big" id="save" type="button">Save to library</button>
       <button class="btn big" id="ideasBtn" type="button">✦ Design ideas</button>
       <button class="btn big" id="weekBtn" type="button">📅 Plan a week</button>
@@ -622,8 +698,45 @@ details.more input[type=text],details.more textarea{background:var(--panel)}
   <div class="cap-actions"><button class="btn primary" type="button" id="wkPlan">Plan the week</button></div>
   <p class="status" id="wkMsg" aria-live="polite"></p>
   <div class="wk-cal" id="wkCal"></div>
-  <div class="cap-actions"><span id="wkActs" hidden style="display:contents"><button class="btn hi" type="button" id="wkDrafts">Save as drafts in library</button><button class="btn" type="button" id="wkCaps">Write all captions</button><button class="btn" type="button" id="wkExport">Export PNGs (3 sizes) + CSV</button></span><button class="btn" type="button" id="wkClose">Close</button></div>
+  <div class="cap-actions"><span id="wkActs" hidden style="display:contents"><button class="btn hi" type="button" id="wkDrafts">Save as drafts in library</button><button class="btn" type="button" id="wkCaps">Write all captions</button><button class="btn" type="button" id="wkExport">Export PNGs (3 sizes) + CSV</button><button class="btn hi" type="button" id="wkReels">🎬 Make all reels</button></span><button class="btn" type="button" id="wkClose">Close</button></div>
 </div></div>
+<div class="modal" id="reelModal" hidden><div class="modal-box reel" role="dialog" aria-labelledby="rlTitle">
+  <div class="reel-top"><h3 id="rlTitle" data-rl="title">Your reel</h3><button class="btn sm" type="button" id="rlClose" data-rl="close">Close</button></div>
+  <div class="reel-grid">
+    <div class="reel-left">
+      <div class="reel-screen"><canvas id="rlCv" width="540" height="960"></canvas><button type="button" class="reel-play" id="rlPlay" aria-label="Play preview" hidden>▶</button><div class="reel-wait" id="rlWait"><span class="spin"></span><span id="rlWaitT">Preparing…</span></div></div>
+      <input type="range" id="rlSeek" min="0" max="1000" value="0" aria-label="Position in the reel">
+      <p class="note" id="rlInfo"></p>
+    </div>
+    <div class="reel-right">
+      <label class="f"><span data-rl="voice">Voice</span><select id="rlLang"><option value="Hindi">हिन्दी · Hindi</option><option value="English">English</option><option value="Gujarati">ગુજરાતી · Gujarati</option><option value="none">No voice, music only</option></select></label>
+      <button class="btn primary big" type="button" id="rlDl"><span data-rl="dl">Download reel</span></button>
+      <button class="btn big" type="button" id="rlAgain">↻ <span data-rl="again">Another version</span></button>
+      <button class="btn danger" type="button" id="rlStop" hidden>Stop</button>
+      <p class="status" id="rlMsg" aria-live="polite"></p>
+      <p class="note" data-rl="note">Saved in your Downloads folder. Nothing is posted for you.</p>
+      <details class="reel-more" id="rlMore"><summary data-rl="more">More choices</summary><div class="inner">
+      <label class="f">Voice from<select id="rlProv"><option value="kokoro">Built-in (free, this laptop)</option><option value="sarvam">Sarvam</option><option value="eleven">ElevenLabs</option><option value="local">Maya on this laptop (GPU)</option></select></label>
+      <p class="note" id="rlBetter">The built-in voice is free but sounds a little like a machine. For a natural voice, choose ElevenLabs or Sarvam and add the key once in Voice settings.</p>
+      <details class="reel-set" id="rlSet"><summary>Voice settings</summary><div class="inner">
+        <p class="note">Keys are saved only in this browser. They are never added to the website or to a backup.</p>
+        <div data-vp="kokoro"><label class="f">Voice<select id="vKokoro"></select></label><p class="note">Hindi and English. Downloads about 110 MB the first time, then works offline.</p></div>
+        <div data-vp="sarvam"><label class="f">Sarvam API key<input type="password" id="vSarvamKey" autocomplete="off" spellcheck="false"></label><div class="row2"><label class="f">Voice<input type="text" id="vSarvamSpk" list="vSarvamList" spellcheck="false"><datalist id="vSarvamList"></datalist></label><label class="f">Model<select id="vSarvamModel"><option>bulbul:v4-flash</option><option>bulbul:v3</option></select></label></div></div>
+        <div data-vp="eleven"><label class="f">ElevenLabs API key<input type="password" id="vElevenKey" autocomplete="off" spellcheck="false"></label><div class="row2"><label class="f">Voice (or paste a voice ID)<input type="text" id="vElevenVoice" list="vElevenList" spellcheck="false"><datalist id="vElevenList"></datalist></label><label class="f">Model<select id="vElevenModel"><option>eleven_v4</option><option>eleven_multilingual_v2</option><option>eleven_v3</option></select></label></div></div>
+        <div data-vp="local"><div class="row2"><label class="f">Voice<select id="vLocalSpk"></select></label><label class="f">Server address<input type="text" id="vLocalUrl" spellcheck="false"></label></div><p class="note">Start tools/voice_server.py on this laptop first (steps are at the top of that file).</p></div>
+        <button class="btn sm" type="button" id="vTest">Test this voice</button></div></details>
+      <div class="f"><span>Music</span><div class="seg" id="rlMood" role="group" aria-label="Music"></div></div>
+      <div class="f"><span>Background</span><div class="seg" id="rlLook" role="group" aria-label="Background"><button type="button" data-v="0"><b>Spotlight</b></button><button type="button" data-v="1"><b>Blueprint</b></button><button type="button" data-v="2"><b>Stripes</b></button></div></div>
+      <label class="chk"><input type="checkbox" id="rlSubs" checked>Show subtitles (most people watch without sound)</label>
+      <div class="f"><span>What the voice says</span><div id="rlLines" class="reel-lines"></div></div>
+      <div class="grp"><button class="btn sm" type="button" id="rlWords">New wording</button><button class="btn sm" type="button" id="rlAI">✦ Write with AI</button><button class="btn sm" type="button" id="rlApply">Update preview</button></div>
+      <div class="grp"><button class="btn sm" type="button" id="rlDlV">Download without music</button><button class="btn sm" type="button" id="rlCover">Cover picture</button></div>
+      <p class="note">“Without music” is for adding a trending song inside Instagram.</p>
+      </div></details>
+    </div>
+  </div>
+</div></div>
+<div class="modal" id="helpModal" hidden><div class="modal-box ez-help" role="dialog" aria-labelledby="helpT"><h3 id="helpT">How to use</h3><ol id="helpL"></ol><button class="btn primary big" type="button" id="helpC">Close</button></div></div>
 <div class="modal" id="aiModal" hidden><div class="modal-box users">
   <h3>AI settings</h3>
   <p class="note">Paste your own API key to turn on AI post text and AI design ideas. The key is saved only in this browser, on this device. It is never added to the website. When you use AI, your write-up and photos are sent to the provider you choose below.</p>
@@ -805,7 +918,7 @@ let ELSEEN=new Set();
    Photos stretch fully (o.warp: the picture itself changes shape) or crop (CROP_MODE). */
 function canStretch(id){ return !!String(id||''); }
 /* Crop: o.crop={l,t,r,b} insets (fractions of the frame). The frame is drawn in the inset box while photos are placed as if uncropped (PH_MAP). */
-let PH_MAP=null, EL_STACK=[], MIG=null;
+let PH_MAP=null, EL_STACK=[], MIG=null, EL_ANIM=null;
 function relBox(R,from,to){ return {x:R.x+to.x-from.x,y:R.y+to.y-from.y,w:R.w+to.w-from.w,h:R.h+to.h-from.h}; }
 function phPlace(r){ return PH_MAP?relBox(r,PH_MAP.from,PH_MAP.to):r; }
 /* nested items (a tag inside a photo) move in their parent's space: canvas deltas go through the inverse of the parent's matrix */
@@ -820,6 +933,7 @@ function el(id,box,fn,opt){ const ctx=CUR_CTX; if(!ctx) return fn(box); ELSEEN.a
     if(rot||sc!==1||kx!==1||ky!==1){ ctx.translate(cx,cy); if(rot) ctx.rotate(rot*Math.PI/180); ctx.scale(sc*kx,sc*ky); ctx.translate(-cx,-cy); }
     if(opt.fit&&!warp&&(sx!==1||sy!==1)){ const w=box.w*sx, h=box.h*sy; b={x:cx-w/2,y:cy-h/2,w,h}; }
     if(opt.fit){ const c=o.crop; PH_MAP=null; if(c&&(c.l||c.t||c.r||c.b)){ const full=b; b={x:full.x+full.w*(c.l||0),y:full.y+full.h*(c.t||0),w:full.w*(1-(c.l||0)-(c.r||0)),h:full.h*(1-(c.t||0)-(c.b||0))}; PH_MAP={from:b,to:full}; } } }
+  if(EL_ANIM&&box&&!EL_STACK.length) EL_ANIM(ctx,id,box); // the reel engine moves whole items while a post builds up
   if(o.hide) ctx.globalAlpha=0;
   if(collecting&&b&&ctx.globalAlpha>0) hitRects.push({kind:'el',id,r:mapRect(ctx,b),q:mapQuad(ctx,b),inv,fit:!!opt.fit});
   const pH=HEAD,pB=BODY,pS=SCRIPT; if(o.font){ const f=`'${o.font}','Noto Sans Gujarati','Noto Sans Devanagari',sans-serif`; HEAD=f; BODY=f; SCRIPT=f; }
@@ -2545,8 +2659,8 @@ cv.addEventListener('pointerup',endDrag); cv.addEventListener('pointercancel',en
 
 function renderThumbs(){
   document.querySelectorAll('.tpl canvas').forEach(c=>{ const k=c.dataset.t, f=FORMATS[state.format], tw=240, sc=tw/f.w; c.width=tw; c.height=Math.round(f.h*sc);
-    const ctx=c.getContext('2d'); ctx.setTransform(sc,0,0,sc,0,0); const need=TEMPLATES[k].adapt?Math.max(1,Math.min(3,uiGroup)):TEMPLATES[k].n; const photos=state.photos.slice(0,need); let j=0; while(photos.length<need&&j<SAMPLE_PH.length){ const sp=SAMPLE_PH[j++]; if(!photos.some(p=>p.sampleKey===sp.sampleKey)) photos.push(sp); }
-    renderPost(ctx,f.w,f.h,{...state,template:k,photos,fonts:{...state.fonts,head:TEMPLATES[k].head||state.fonts.head}},false); });
+    const ctx=c.getContext('2d'); ctx.setTransform(sc,0,0,sc,0,0); const T=TEMPLATES[k], need=T.adapt?Math.max(Math.min(...T.adapt),Math.min(Math.max(...T.adapt),uiGroup)):T.n; const photos=state.photos.slice(0,need); let j=0; while(photos.length<need&&j<SAMPLE_PH.length){ const sp=SAMPLE_PH[j++]; if(!photos.some(p=>p.sampleKey===sp.sampleKey)) photos.push(sp); }
+    const own=T.group==='series'&&k!==state.template?{look:T.look,theme:T.theme,colors:THEMES[T.theme],footStyle:'auto'}:{}; renderPost(ctx,f.w,f.h,{...state,...own,template:k,photos,fonts:{...state.fonts,head:T.head||state.fonts.head}},false); });
 }
 
 /* ---------- UI ---------- */
@@ -2565,7 +2679,7 @@ function buildStaticUI(){
 let uiGroup=1;
 function renderTplList(){
   document.querySelectorAll('[data-grp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.grp===uiGroup));
-  $('tpls').innerHTML=Object.entries(TEMPLATES).filter(([k,t])=>tplFits(t,uiGroup)).map(([k,t])=>`<button type="button" class="tpl" data-t="${k}" aria-pressed="${k===state.template}"><canvas data-t="${k}" width="240" height="240"></canvas><b>${t.name}</b><small>${t.note} · ${LOOKS[t.look].name} look</small></button>`).join('');
+  $('tpls').innerHTML=Object.entries(TEMPLATES).filter(([k,t])=>tplFits(t,uiGroup)).sort((a,b)=>(b[1].group==='series')-(a[1].group==='series')).map(([k,t])=>`<button type="button" class="tpl" data-t="${k}" aria-pressed="${k===state.template}"><canvas data-t="${k}" width="240" height="240"></canvas><b>${t.name}</b><small>${t.note} · ${LOOKS[t.look].name} look</small></button>`).join('');
 }
 function showGroup(n){ uiGroup=n; renderTplList(); renderThumbs(); }
 function getPath(o,p){ return p.split('.').reduce((a,k)=>a?.[k],o); }
@@ -2600,7 +2714,7 @@ function syncUI(){ updateShowAvail();
   const bimg=state.brandLogo==='nasco'?ASSETS.nasco:(state.brandLogo==='custom'&&state.brandImg?state.brandImg.src:null);
   $('brThumb').hidden=!bimg; if(bimg) $('brThumb').src=bimg;
   $('bgThumb').hidden=!state.bgPhoto; $('bgRemove').hidden=!state.bgPhoto; if(state.bgPhoto){ $('bgThumb').src=state.bgPhoto.src; $('bgLbl').textContent='Shown faded behind the product (Showcase, Spec Sheet, Ribbon, Spotlight, Catalog)'; } else $('bgLbl').textContent='Optional · a plant, site or truck photo shown faded behind the product';
-  renderSpecs(); syncPhotoUI(); renderPhotoList(); paintCapLangs();
+  renderSpecs(); syncPhotoUI(); renderPhotoList(); paintCapLangs(); if(typeof paintSeries==='function') paintSeries();
 }
 function syncPhotoUI(){
   const ph=state.photos[state.active]; const dis=!ph; ['z','ox','oy','phReset'].forEach(id=>$(id).disabled=dis);
@@ -2611,7 +2725,7 @@ function syncPhotoUI(){
 function renderPhotoList(){
   $('phs').innerHTML=state.photos.map((p,i)=>`<div class="ph ${i===state.active?'active':''}"><button type="button" class="ph-sel" data-sel="${i}" aria-label="Select photo ${i+1}"><img src="${p.src}" alt="">${i===0?'<span class="ph-tag">1</span>':`<span class="ph-tag">${i+1}</span>`}</button><input type="text" id="pl${i}" data-plabel="${i}" value="${esc(p.label)}" placeholder="Name, e.g. Water pump" aria-label="Name for photo ${i+1}"><div class="ph-tools">${p.orig?`<button type="button" data-uncut="${i}" aria-label="Restore original photo" title="Restore original">↺</button>`:`<button type="button" data-cut="${i}" aria-label="Remove background" title="Remove background (PNG)">✂</button>`}${i>0?`<button type="button" data-up="${i}" aria-label="Move up" title="Move up">↑</button>`:''}<button type="button" data-del="${i}" aria-label="Remove photo" title="Remove">×</button></div></div>`).join('');
   const n=state.photos.length, need=TEMPLATES[state.template]?.n||1, h=$('phHint');
-  if(n>=1&&n<=4&&n!==need){ h.hidden=false; h.innerHTML=`<span>You have ${n} photo${n>1?'s':''}; the current template uses ${need}.</span><button type="button" class="btn sm primary" data-grpgo="${n}">See ${n}-photo templates</button>`; }
+  if(n>=1&&n<=4&&!tplFits(TEMPLATES[state.template]||{n:1},n)){ h.hidden=false; h.innerHTML=`<span>You have ${n} photo${n>1?'s':''}; the current template uses ${need}.</span><button type="button" class="btn sm primary" data-grpgo="${n}">See ${n}-photo templates</button>`; }
   else if(n>4){ h.hidden=false; h.innerHTML='<span>Templates show up to 4 photos. Use ↑ to choose which ones come first.</span>'; }
   else h.hidden=true;
 }
@@ -2640,7 +2754,7 @@ document.addEventListener('click',async e=>{
   if(b.dataset.tab){ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b)); ['write','style','caption'].forEach(k=>$('p-'+k).hidden=k!==b.dataset.tab); if(b.dataset.tab==='style'){ if(!b.dataset.keep) uiGroup=TEMPLATES[state.template]?.n||1; renderTplList(); renderThumbs(); } return; }
   if(b.dataset.f){ state.format=b.dataset.f; SEL=null; updSel(); syncUI(); render(); return; }
   if(b.dataset.look){ state.look=b.dataset.look; const lt=LOOKS[b.dataset.look]&&LOOKS[b.dataset.look].theme, t=THEMES[lt]; if(t){ state.theme=lt; state.colors={ink:t.ink,blue:t.blue,pop:t.pop,accent:t.accent,paper:t.paper}; } syncUI(); render(); renderThumbs(); return; }
-  if(b.dataset.t&&b.classList.contains('tpl')){ state.template=b.dataset.t; const hf=TEMPLATES[b.dataset.t].head; if(hf&&state.fonts.head!==hf){ state.fonts.head=hf; loadFont(hf).then(()=>{ render(); renderThumbs(); }); } SEL=null; updSel(); syncUI(); render(); return; }
+  if(b.dataset.t&&b.classList.contains('tpl')){ const T0=TEMPLATES[b.dataset.t]; if(T0.group==='series'&&b.dataset.t!==state.template){ pushUndoAll(); state.look=T0.look; state.theme=T0.theme; state.colors={...THEMES[T0.theme]}; state.footStyle='auto'; } state.template=b.dataset.t; const hf=TEMPLATES[b.dataset.t].head; if(hf&&state.fonts.head!==hf){ state.fonts.head=hf; loadFont(hf).then(()=>{ render(); renderThumbs(); }); } SEL=null; updSel(); syncUI(); render(); return; }
   if(b.dataset.th){ state.theme=b.dataset.th; const t=THEMES[b.dataset.th]; state.colors={ink:t.ink,blue:t.blue,pop:t.pop,accent:t.accent,paper:t.paper}; syncUI(); render(); return; }
   if(b.dataset.pick){ const p=ASSETS.photos[b.dataset.pick]; state.photos.push(await makePhoto({src:p.src,label:p.label,sampleKey:b.dataset.pick})); state.active=state.photos.length-1; syncUI(); render(); return; }
   if(b.dataset.sel!==undefined){ state.active=+b.dataset.sel; syncUI(); return; }
@@ -3029,11 +3143,11 @@ async function initLibrary(){ await LOCAL.mergeUserPosts();
   const t=setTimeout(()=>libMsg('Still loading…','The library is taking longer than usual. Check your connection.'),10000);
   libUnsub=db.collection('posts').orderBy('updatedAt','desc').limit(60).onSnapshot(snap=>{ clearTimeout(t); posts=snap.docs.map(d=>({id:d.id,...d.data()})); renderLib(); },err=>{ clearTimeout(t); libMsg('Could not load saved posts',err&&err.message||''); });
 }
-function renderLib(){
-  if(!posts.length){ libMsg('No saved posts yet','Make a post above and press “Save to library”. Saved posts can be reopened, edited and downloaded again in any size.'); return; }
+function renderLib(){ const LB=typeof EZ!=='undefined'&&EZ.on?ezT().lib:['Open','Make a copy','Delete'];
+  if(!posts.length){ const z=typeof EZ!=='undefined'&&EZ.on?ezT().lib:null; libMsg(z?z[3]:'No saved posts yet',z?z[4]:'Make a post above and press “Save to library”. Saved posts can be reopened, edited and downloaded again in any size.'); return; }
   const grid=document.createElement('div'); grid.className='lib-grid';
   posts.forEach(p=>{ const card=document.createElement('article'); card.className='card'; const d=new Date(p.updatedAt||0);
-    card.innerHTML=`<div class="th">${p.thumb?'<img alt="">':''}</div><div class="meta"><b></b><span></span></div><div class="ops"><button type="button" class="btn sm primary" data-open>Open</button><button type="button" class="btn sm" data-copy>Make a copy</button><button type="button" class="btn sm danger" data-rm>Delete</button></div>`;
+    card.innerHTML=`<div class="th">${p.thumb?'<img alt="">':''}</div><div class="meta"><b></b><span></span></div><div class="ops"><button type="button" class="btn sm primary" data-open>${LB[0]}</button><button type="button" class="btn sm" data-copy>${LB[1]}</button><button type="button" class="btn sm danger" data-rm>${LB[2]}</button></div>`;
     if(p.thumb) card.querySelector('img').src=p.thumb; card.querySelector('b').textContent=p.title||'Untitled post';
     card.querySelector('.meta span').textContent=(p.scheduledAt?`📅 ${new Date(p.scheduledAt+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}${p.draft?' · Draft':''} · `:'')+`${TEMPLATES[p.template]?.name||''} · ${FORMATS[p.format]?.label||''} · ${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}`;
     card.querySelector('[data-open]').onclick=()=>openPost(p,false); card.querySelector('[data-copy]').onclick=()=>openPost(p,true);
@@ -3124,7 +3238,8 @@ Rules:
 - Tone: ${tone}.
 Products (name: write-up):
 ${prods.map((p,i)=>`${i+1}. ${p.name}: ${p.writeup}`).join('\n')}
-Plan ${n} posts, one per day, day 1 is ${start}.
+Plan ${n} posts, one per day: ${Array.from({length:n},(_,i)=>{ const d=new Date(start+'T12:00:00'); d.setDate(d.getDate()+i); return `day ${i+1} is ${isNaN(d)?start:d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}`; }).join(', ')}.
+Weekly rhythm: Monday engine parts, Wednesday Dowty hydraulic pumps, Friday NASCO parts for self-loading concrete mixers. When the list has a matching product, put it on that day.
 Templates (use the key): ${WEEK_TPLS.map(k=>`${k} (${TEMPLATES[k].note})`).join('; ')}
 Return only JSON: {"posts":[{"day":1,"product":"product name exactly as listed","angle":"one of the angles","template":"key","eyebrow":"at most 18 characters","headline":"at most 22 characters","subhead":"at most 40 characters","category":"at most 26 characters","compat":"machine brands from the write-up separated by \\" | \\", or \\"\\"","cta":"at most 22 characters","bullets":["up to 3 lines of at most 34 characters"],"specs":[{"label":"","value":""}]}]} with exactly ${n} posts.`; }
 function cleanWeek(r,prods,n,start){ const byName=new Map(prods.map(p=>[p.name.toLowerCase(),p])); let i=0;
@@ -3137,7 +3252,7 @@ function weekState(e){ const o=state, n=exampleState(), stock=STOCK_RE.test(e.wr
   Object.assign(n,{format:o.format,template:e.template,look:o.look,theme:o.theme,colors:{...o.colors},fonts:{...o.fonts},footStyle:o.footStyle,show:{...o.show},wm:{...o.wm},wa:{...o.wa},sizes:{...o.sizes},textScale:o.textScale,brandLogo:o.brandLogo,brandImg:o.brandImg,
     product:e.product,writeup:e.writeup,lang:WK.lang,tone:WK.tone,photos:e.photo?[e.photo]:[],specs:e.specs.map(s=>({...s})),badges:o.badges.filter(b=>stock||!/stock/i.test(b.label||'')).map(b=>({...b})),
     caption:e.caption,hashtags:e.hashtags||DEFAULT_TAGS,waText:e.whatsapp,capLang:WK.lang,captions:e.caption?{[WK.lang]:{caption:e.caption,hashtags:e.hashtags,whatsapp:e.whatsapp,src:e.product+'|'+e.writeup}}:{},libId:e.libId,scheduledAt:e.date});
-  n.text={...o.text,...e.text,bullets:[...e.text.bullets]}; return n; }
+  n.text={...o.text,...e.text,bullets:[...e.text.bullets]}; const T=TEMPLATES[e.template]; if(T&&T.group==='series'){ Object.assign(n,{look:T.look,theme:T.theme,colors:{...THEMES[T.theme]},fonts:{...n.fonts,head:T.head},footStyle:'auto'}); n.text.series=SERIES[seriesFor(n)].name; } return n; }
 function renderBlob(st,fmt){ const f=FORMATS[fmt], c=document.createElement('canvas'); c.width=f.w; c.height=f.h; renderPost(c.getContext('2d'),f.w,f.h,{...st,format:fmt},false); return new Promise(r=>c.toBlob(r,'image/png')); }
 function wkSay(m,cls){ const el=$('wkMsg'); el.className='status'+(cls&&cls!=='busy'?' '+cls:''); el.innerHTML=''; if(cls==='busy'){ el.innerHTML='<span class="spin"></span> '; el.append(m); } else el.textContent=m; }
 function paintWeek(){ const box=$('wkCal'); box.innerHTML=''; $('wkActs').hidden=!(WK&&WK.entries.length); if(!WK) return;
@@ -3464,6 +3579,12 @@ $('uForm').addEventListener('submit',async e=>{
   catch(e2){ err.textContent='Could not add the user: '+((e2&&e2.message)||'try again'); }
 });
 
+</script>
+<script src="series.js"></script>
+<script src="vendor/mp4-muxer.js"></script>
+<script src="reels.js"></script>
+<script src="easy.js"></script>
+<script>
 /* ---------- boot ---------- */
 (async function boot(){
   buildStaticUI(); initAuth();
@@ -3473,7 +3594,8 @@ $('uForm').addEventListener('submit',async e=>{
   { const t=TEMPLATES[state.template], n=Math.max(1,Math.min(4,state.photos.length||1)); uiGroup=tplFits(t,n)?n:t.n; }
   syncUI(); render();
   setStatus('Example post loaded from your sample. Replace the photo and write-up with your own product, then press Generate.');
-  const faces=['700 40px Oswald','700 40px Teko','400 40px Anton','700 40px Caveat','800 40px "Barlow Condensed"','italic 800 40px "Barlow Condensed"','700 40px "Barlow Condensed"','500 20px Barlow','600 20px Barlow','700 20px Barlow'];
+  easyInit();
+  const faces=['700 40px Oswald','700 40px Teko','400 40px Anton','700 40px Caveat','800 40px "Barlow Condensed"','italic 500 40px "Playfair Display"','700 24px Cinzel','italic 800 40px "Barlow Condensed"','700 40px "Barlow Condensed"','500 20px Barlow','600 20px Barlow','700 20px Barlow'];
   try{ await Promise.race([Promise.all(faces.map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,4000))]); }catch{}
   render(); if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',()=>render());
 })();

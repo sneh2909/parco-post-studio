@@ -17,6 +17,12 @@
 - Diagonal Ribbon: features as a tick row (today: icon strip).
 - Photo First: a smaller contact strip (today: the shared contact strip).
 
+## Reels
+- Record the whole script in one take instead of line by line, for an even more natural flow (ElevenLabs timestamps).
+- Try it on the owner's laptop (Windows, GPU) and note how long a reel takes.
+- Greeting and trust reels without a product (festivals, Bharosa Saturday).
+- Use real phone clips as scenes when the owner has workshop or godown footage.
+- A square or 4:5 video version for the feed.
+
 ## Later
-- Reels and videos from the same layouts.
-- Split `index.html` into a few files before the reels work.
+- Split the main script in `index.html` into a few files (`series.js` and `reels.js` are already separate).

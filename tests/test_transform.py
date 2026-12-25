@@ -241,6 +241,7 @@ def test_crop_cuts_the_photo_without_moving_it(page):
 
 def test_touch_tap_cycles(browser, base_url):
     ctx = browser.new_context(viewport={"width": 420, "height": 900}, has_touch=True, is_mobile=True)
+    ctx.add_init_script("localStorage.setItem('parco-mode', JSON.stringify('full'))")
     ctx.route("**/config.js", lambda r: r.fulfill(status=200, content_type="application/javascript", body="window.PARCO_CONFIG={users:[]};"))
     pg = ctx.new_page()
     errors = []

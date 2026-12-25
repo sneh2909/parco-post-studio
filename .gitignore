@@ -8,3 +8,4 @@ Thumbs.db
 tests/out/
 __pycache__/
 .pytest_cache/
+.venv-voice/

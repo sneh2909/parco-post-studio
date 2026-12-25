@@ -11,7 +11,7 @@ def canvas_hash(page):
 
 def test_looks_buttons_and_every_template(page):
     keys = page.evaluate("() => [...document.querySelectorAll('#looks [data-look]')].map(b=>b.dataset.look)")
-    assert keys[0] == "auto" and set(NEW) <= set(keys) and set(COLOUR) <= set(keys) and len(keys) == 14
+    assert keys[0] == "auto" and set(NEW) <= set(keys) and set(COLOUR) <= set(keys) and len(keys) == 17
     assert "studio" not in keys and "catalogue" not in keys
     tpls = page.evaluate("() => Object.keys(TEMPLATES)")
     for look in NEW + list(COLOUR):

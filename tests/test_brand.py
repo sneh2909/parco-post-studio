@@ -97,6 +97,7 @@ WANT = ["deco_band", "deco_stripe", "since", "sincelab", "year", "logo", "headli
 
 def test_phone_tap_selects_and_drag_moves_every_piece(browser, base_url):
     ctx = browser.new_context(viewport={"width": 430, "height": 932}, has_touch=True, is_mobile=True, device_scale_factor=2)
+    ctx.add_init_script("localStorage.setItem('parco-mode', JSON.stringify('full'))")
     ctx.route("**/config.js", lambda r: r.fulfill(status=200, content_type="application/javascript", body="window.PARCO_CONFIG={users:[]};"))
     pg = ctx.new_page()
     errors = []
