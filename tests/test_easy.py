@@ -134,16 +134,15 @@ def test_brand_logo_is_remembered(easy):
     easy.set_input_files("#ezFile", png())
     easy.wait_for_selector(".ez-p")
     easy.click("[data-ez=next1]")
-    fill(easy, name="Hyd Pump JCB 3DX", make="Dowty")
+    fill(easy, name="Oil Pump JCB 3DX", make="Mahle")
     easy.set_input_files("#ezLogoF", png((300, 120), "navy"))
     easy.wait_for_selector("#ezLogoBox img")
-    assert easy.evaluate("() => EZ.kind") == "pumpup"
     finish(easy)
     easy.click("[data-ez=new]")
     easy.set_input_files("#ezFile", png())
     easy.wait_for_selector(".ez-p")
     easy.click("[data-ez=next1]")
-    fill(easy, name="Hyd Pump John Deere", make="DOWTY")
+    fill(easy, name="Liner Kit John Deere", make="MAHLE")
     easy.press("#ez_make", "Tab")
     easy.wait_for_selector("#ezLogoBox img")
     finish(easy)
@@ -220,3 +219,33 @@ def test_weekly_calendar(easy):
     assert easy.evaluate("() => [state.text.series,rFacts(state).make]") == ["Pump Up Wednesday", "Dowty"]
     prompt = easy.evaluate("() => weekPrompt([{name:'A',writeup:'B'}],2,'2026-12-28','English','Friendly')")
     assert "day 1 is Monday" in prompt and "Friday NASCO" in prompt
+
+
+def test_three_brands(easy):
+    """NASCO, Dowty and PARCO posts look different: logo, colours, make; a typed product name is enough."""
+    def make(name, tap=None):
+        easy.set_input_files("#ezFile", png())
+        easy.wait_for_selector(".ez-p")
+        easy.click("[data-ez=next1]")
+        fill(easy, name=name)
+        if tap:
+            easy.click(f"[data-k={tap}]")
+        easy.wait_for_timeout(100)
+        finish(easy)
+        r = easy.evaluate("() => ({b:state.brandLogo,t:state.theme,m:rFacts(state).make,s:state.text.series,all:EZ.list.every(o=>!houseOf(state)||o.theme===HOUSE[houseOf(state)].theme)})")
+        return r
+    assert make("Pin Bush Set") == {"b": "nasco", "t": "nasco", "m": "NASCO", "s": "Drum Roll Friday", "all": True}
+    # the brand can be changed afterwards and the design follows
+    easy.click("[data-ez=go2]")
+    easy.click("[data-k=pumpup]")
+    finish(easy)
+    assert easy.evaluate("() => [state.brandLogo,state.theme,rFacts(state).make]") == ["dowty", "dowty", "Dowty"]
+    easy.click("[data-ez=new]")
+    r = make("Liner Piston Ring Kit")
+    assert r["b"] == "none" and r["t"] not in ("nasco", "dowty") and r["m"] == ""
+
+
+def test_brand_logo_is_painted(easy):
+    """the brand card beside PARCO's logo is wider than PARCO's alone, on every Series design"""
+    r = easy.evaluate("() => { const w=b=>lockup({brandLogo:b},80,600).w; return [w('none'),w('nasco'),w('dowty'),!!LOGO.nasco,!!LOGO.dowty]; }")
+    assert r[1] > r[0] * 1.4 and r[2] > r[0] * 1.05 and r[3] and r[4] and r[1] <= 600

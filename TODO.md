@@ -18,6 +18,8 @@
 - Photo First: a smaller contact strip (today: the shared contact strip).
 
 ## Reels
+- Let Easy mode add a site photo or clip as a people scene (today: `tools/make_reel.py` only).
+- Gujarati messages per part.
 - Record the whole script in one take instead of line by line, for an even more natural flow (ElevenLabs timestamps).
 - Try it on the owner's laptop (Windows, GPU) and note how long a reel takes.
 - Greeting and trust reels without a product (festivals, Bharosa Saturday).

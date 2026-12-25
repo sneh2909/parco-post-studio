@@ -16,6 +16,8 @@ For a natural reel voice, add an ElevenLabs or Sarvam key once: Make a reel → 
 ## Features
 - 29 templates for 1–4 photos, with 16 looks and 16 colour themes
 - Weekly series (Overhaul Monday, Pump Up Wednesday, Drum Roll Friday, Bharosa Saturday) and **✨ Auto style**, which picks a fresh design each time
+- **Three brands**: NASCO, Dowty and PARCO posts and reels carry their own logo, colours and background
+- Messages change with the part and never repeat back to back
 - **🎬 Make reel**: a 1080 × 1920 MP4 with 3D-lit product shots, Hindi, English or Gujarati voice, subtitles and royalty-free music, made on your own computer
 - Every item can be moved, resized, restyled (20 fonts) or hidden; Undo/Redo; changes stay with that post
 - Add text boxes, 44 decorations (with strength / amount / fade / rotate), and a WhatsApp enquiry button
@@ -49,6 +51,8 @@ Accounts live in `config.js` as salted PBKDF2 hashes. The sign-in screen keeps c
 |---|---|
 | `index.html` | The whole app: HTML, CSS and JavaScript (canvas rendering, templates, editor) |
 | `assets.js` | Built-in images as data URLs: PARCO and NASCO logos, sample product photos |
+| `brands.js`, `messages.js` | Brand identities; what to say about each part |
+| `tools/make_reel.py` | Post, caption and reel from one JSON file, without opening the app |
 | `series.js` | The Series templates and weekly series |
 | `easy.js` | Easy mode, the 3-step opening screen |
 | `reels.js`, `voice-worker.js` | The reel engine and its built-in voice |

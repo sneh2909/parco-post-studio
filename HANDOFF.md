@@ -10,7 +10,10 @@ PARCO Post Studio: a static web app (GitHub Pages, no server, no build step) tha
 This is paid client work: approval brings more projects. The people using it are not technical, so **Easy mode is the product**; the full studio is for whoever sets things up. Sneh wants as little manual work as possible and no mistakes in product facts.
 
 ## Where things stand
-- **Branch:** everything below is on `main` (pushed 25 December 2026 on the owner's yes), so the live site has it.
+- **Branch:** everything is on `main` (pushed 25 December 2026 with the owner's approval): Easy mode, Series designs, the reel engine, the three brand identities, messages per part, people scenes and `tools/make_reel.py`. The laptop folder has the same files, but its git is still on `feature/brand-poster` at b3cb407 with them uncommitted, so sync it with `main` before pulling there.
+- **Brands:** NASCO, Dowty and PARCO posts and reels each have their own logo header, colours and background.
+- **Messages:** every part opens with its own question; questions and closing lines rotate.
+- **From chat:** `tools/make_reel.py` turns a photo and a product name into post, caption and reel. People scenes come from a real site photo or clip, or an AI photo.
 - **Posts:** 29 layouts. The 12 newest ("Series") copy the styles of the posts made with Instinct between 25 November and 23 December 2026.
 - **Easy mode:** the opening screen. Photos → details → post, reel and caption, in English, Hindi or Gujarati, saved by itself.
 - **Reels:** working from start to finish: script, Hindi voice, music, 3D-lit product scenes, MP4.
@@ -21,7 +24,9 @@ This is paid client work: approval brings more projects. The people using it are
 3. Fixed what was wrong in the Instinct posts: text running into other text, cut-off email lines, uneven contact strips.
 4. Easy mode (`easy.js`), a much shorter reel window, app icon and install support, remembered brand logos.
 5. Reel quality: cleaner cut-out edges, calmer lighting, Hindi lines that sound like speech.
-6. The reel engine (`reels.js`), voice (`voice-worker.js`, `tools/voice_server.py`), week planner "Make all reels", tests.
+6. Three brand identities (`brands.js`), messages per part (`messages.js`), people scenes, the chat maker script.
+7. Fixed: products lost pale grey parts in the cut-out; wide products were cut off when turning; white-background photos were "cleaned" and lost steel; "Kit & Features" dropped machines from the suitable-for line.
+8. The reel engine (`reels.js`), voice (`voice-worker.js`, `tools/voice_server.py`), week planner "Make all reels", tests.
 
 ## Decisions, and why
 | Decision | Why |
@@ -31,6 +36,9 @@ This is paid client work: approval brings more projects. The people using it are
 | When a cut-out looks unsafe, the photo is shown on a white card | Bright steel on white can lose pieces. Never damage the product. |
 | Music is generated in code | No copyright claims. "Without music" export is there for adding a trending song in Instagram. |
 | Voice: ElevenLabs, Monika Sogam (Premium Hindi Commercial), `eleven_v4` | Owner heard the built-in voice ("feels artificial"), then Tara and Monika, and chose Monika. The free built-in voice is only the fallback until a key is added. |
+| NASCO is never called "genuine Ajax"; copy says "suitable for Ajax" | It is a replacement part from PARCO's own brand. |
+| No "AI-made scene" text on the reel; Instagram's own AI label is used instead | Owner's choice. Meta requires that label for realistic AI pictures, video and voices, so nothing is built to hide AI content or remove its marks. For posts without the label: a real photo or clip, and no voice or a person's own recording. |
+| AI makes people and places, never the product | An AI-drawn part could show the wrong shape. The product is always the real photo. |
 | Easy mode is the default screen | The client's staff are not technical. |
 | Script uses only facts on the post, never prices | Enquiry-only marketing; no invented claims. |
 | The last scene is the 4:5 post, placed above Instagram's caption area | The reel cover then looks right in the profile grid. |
@@ -46,9 +54,10 @@ Monday: engine parts. Wednesday: Dowty hydraulic pumps. Friday: NASCO parts for 
 
 ## Next
 1. Owner tries it on the laptop, adds an ElevenLabs key once (Make a reel → More choices → Voice settings), after moving that account to a paid plan. Use a key limited to text to speech with a credit limit: anyone using that browser profile can read it.
-2. Owner uploads the Dowty, CVPK, Mahle and other brand logos when a post needs them (each is remembered after the first upload).
-3. Greeting posts and reels (festivals, Bharosa Saturday), which have no product.
-4. See `TODO.md` for the rest.
+2. Better source photos: the built-in NASCO and Dowty photos are crops from the brochure and catalogue.
+3. Owner uploads the CVPK, Mahle and other brand logos when a post needs them (each is remembered after the first upload).
+4. Greeting posts and reels (festivals, Bharosa Saturday), which have no product.
+5. See `TODO.md` for the rest.
 
 ## Testing
 `pip install pytest playwright && python -m playwright install chromium`, then `python -m pytest tests -q`. Pictures of every layout and size go to `tests/out/`.
